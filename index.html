@@ -37,10 +37,25 @@ a{color:inherit;text-underline-offset:5px}
 .hero>*{position:relative}
 .hero .band{z-index:2}.hero img.logo{height:58px;width:auto;margin:0 auto 6px;clip-path:inset(2px round 15px)}
 .hero .lead{margin-inline:auto;max-width:70ch;text-wrap:balance}
-.stage{position:relative;max-width:min(1000px,max(560px,calc((100svh - 262px)*1.65)));margin:26px auto 0}
-.stage .frame{position:relative;border-radius:18px;overflow:hidden;border:6px solid var(--gold);background:#0c1650;box-shadow:0 24px 60px #060b3199;aspect-ratio:16/9}
-.stage video{width:100%;height:100%;object-fit:cover}
-#sound{position:absolute;inset-inline-start:50%;bottom:22px;transform:translateX(50%);white-space:nowrap;box-shadow:0 8px 26px #0008}
+.stage{position:relative;max-width:min(1000px,max(560px,calc((100svh - 312px)*1.65)));margin:26px auto 0}
+.stage .frame{position:relative;border-radius:18px;overflow:hidden;border:6px solid var(--gold);background:#0c1650;box-shadow:0 24px 60px #060b3199}
+.stage video{width:100%;aspect-ratio:16/9;object-fit:cover}.screen{position:relative}
+#sound{position:absolute;inset-inline-start:50%;bottom:20px;transform:translateX(50%);white-space:nowrap;box-shadow:0 8px 26px #0008}
+/* نوار پخش: همیشه زیر تصویر دیده می‌شود */
+.bar{display:flex;align-items:center;gap:4px;height:54px;padding:0 8px;background:#0c1650;color:#fff}
+.bar button{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:none;color:inherit;cursor:pointer;padding:10px}.bar button:hover{background:#ffffff1f}
+.bar svg{display:block;width:24px;height:24px;fill:currentColor}
+.bar time{flex:none;font-size:15px;line-height:1;padding:0 8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar input{-webkit-appearance:none;appearance:none;flex:1;min-width:40px;height:44px;margin:0 6px;background:none;cursor:pointer;touch-action:none}
+.bar input::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--gold) var(--p,0%),#ffffff80 var(--p,0%) var(--b,0%),#ffffff3d var(--b,0%))}
+.bar input::-moz-range-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--gold) var(--p,0%),#ffffff80 var(--p,0%) var(--b,0%),#ffffff3d var(--b,0%))}
+.bar input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7px;border-radius:50%;background:#fff;border:4px solid var(--gold);box-shadow:0 2px 8px #0007}
+.bar input::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:4px solid var(--gold)}
+.play{container-type:inline-size}
+@container(max-width:460px){.bar{flex-wrap:wrap;height:auto;padding:2px 8px 4px}.bar input{order:-1;flex:1 0 100%;margin:0;height:38px}.bar time{margin-inline-end:auto;padding:0 4px}.bar button{height:42px}.reels .bar button:last-child{margin-left:auto}}
+.bar.wait input{animation:wait 1s infinite alternate}@keyframes wait{to{opacity:.45}}
+.screen video{cursor:pointer}
+:fullscreen.play{display:flex;flex-direction:column;justify-content:center;background:#000;border:0;border-radius:0}:fullscreen.play .screen{flex:1;min-height:0}:fullscreen.play video{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;border-radius:0}
 .pup{position:absolute;bottom:-40px;height:min(430px,31vw);width:auto;filter:drop-shadow(0 10px 10px #0006);z-index:2;pointer-events:none}
 .pup.r{right:calc(100% - 26px)}.pup.l{left:calc(100% - 26px);transform:scaleX(-1)}
 .grass{height:150px;margin-top:-64px;background:url(img/garden.webp) center 78%/cover;position:relative;z-index:1}
@@ -65,11 +80,13 @@ figcaption{margin-top:8px;font-size:16px;line-height:1.7}
 .shot img{width:100%}
 .pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,60px);align-items:center}
 .pair.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.covers{display:flex;gap:clamp(12px,1.8vw,24px);margin-top:44px}.covers img{height:auto;min-width:0;border-radius:14px;box-shadow:0 14px 34px #0005;align-self:flex-start;flex:1 1 0}.covers img.w{flex-grow:3.16}.covers img:nth-child(2){flex-grow:1.78}
+@media(max-width:760px){.covers{flex-wrap:wrap}.covers img.w{flex:1 0 100%}}
 .ticks{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
 .ticks li{padding-inline-start:30px;position:relative}.ticks li::before{content:"";position:absolute;inset-inline-start:0;top:.62em;width:13px;height:13px;border-radius:50%;background:var(--gold)}
 .big{font:400 clamp(24px,2.6vw,32px)/1.45 Lalezar,Vazirmatn,sans-serif;color:var(--gold);margin-top:26px}
 .reels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:520px;margin-inline:auto;width:100%}
-.reels video{width:100%;aspect-ratio:9/16;border-radius:20px;background:#0c1650;object-fit:cover;box-shadow:0 18px 44px #0006}
+.reels .play{border-radius:20px;overflow:hidden;background:#0c1650;box-shadow:0 18px 44px #0006}.reels video{width:100%;aspect-ratio:9/16;object-fit:cover}.reels time{display:none}
 .wide{margin-top:44px}
 
 /* خانواده */
@@ -104,7 +121,7 @@ figcaption{margin-top:8px;font-size:16px;line-height:1.7}
 footer{background:var(--night);color:#d9defc;text-align:center;padding:34px 18px;font-size:15px}footer p{margin-inline:auto}
 @media(max-width:1180px){.pup{display:none}.grass{margin-top:-30px;height:110px}}
 @media(max-width:900px){.pair,.pair.flip{grid-template-columns:minmax(0,1fr)}.steps,.cols,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.wall figure,.wall figure.w{grid-column:span 3}}
-@media(max-width:600px){body{font-size:16px}.stage .frame{border-width:4px;border-radius:14px}#sound{bottom:12px;min-height:44px;font-size:17px;padding:4px 18px}.steps,.cols,.nums{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:minmax(0,1fr)}.wall figure,.wall figure.w{grid-column:auto}.do>li{padding:20px 18px;padding-top:76px}.do>li::before{inset-inline-start:18px;top:18px}.cast{justify-content:center}.cast figure,.cast img{width:104px}.cast img{height:104px}}
+@media(max-width:600px){body{font-size:16px}.stage .frame{border-width:4px;border-radius:14px}#sound{bottom:10px;min-height:44px;font-size:17px;padding:4px 18px}.steps,.cols,.nums{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:minmax(0,1fr)}.wall figure,.wall figure.w{grid-column:auto}.do>li{padding:20px 18px;padding-top:76px}.do>li::before{inset-inline-start:18px;top:18px}.cast{justify-content:center}.cast figure,.cast img{width:104px}.cast img{height:104px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -118,9 +135,9 @@ footer{background:var(--night);color:#d9defc;text-align:center;padding:34px 18px
     <div class="stage">
       <img class="pup r" src="img/fereydun-talk.webp" alt="" width="437" height="765">
       <img class="pup l" src="img/iraj-talk.webp" alt="" width="442" height="878">
-      <div class="frame">
-        <video id="main" src="media/sample.mp4" poster="img/poster.jpg" muted playsinline preload="metadata" controls aria-label="ویدیوی نمونه: تقسیم جهان"></video>
-        <button class="btn" id="sound" type="button">از اول، با صدا ببین</button>
+      <div class="frame play">
+        <div class="screen"><video id="main" src="media/sample.mp4?v=2" poster="img/poster.jpg" muted playsinline preload="metadata" controls aria-label="ویدیوی نمونه: تقسیم جهان"></video>
+        <button class="btn" id="sound" type="button">از اول، با صدا ببین</button></div>
       </div>
     </div>
   </div>
@@ -140,7 +157,7 @@ footer{background:var(--night);color:#d9defc;text-align:center;padding:34px 18px
     <li style="--c:#17553a"><h3>۲. شخصیت‌ها</h3><p>شخصیت‌های تازه را می‌بینی و تأیید می‌کنی.</p><small>اگر خوب نبود، می‌گویی مشکلش چیست، یا تصویری را که خودت ساخته‌ای می‌گذاری.</small></li>
     <li style="--c:#1d2f7d"><h3>۳. بازبینی و اصلاح</h3><p>ویدیو را تماشا می‌کنی و هر نما را که خواستی عوض می‌کنی.</p><small>هماهنگی با صدا، زوم، حرکت دوربین و کات‌ها از قبل انجام شده است.</small></li>
     <li style="--c:#8f1f22"><h3>۴. شورتس</h3><p>کلیپ‌های پیشنهادی را قبول می‌کنی یا زمانش را خودت می‌دهی.</p><small>همه عمودی و آمادهٔ شورتس و ریلز.</small></li>
-    <li style="--c:#7a4a9c"><h3>۵. کاور</h3><p>متن و تصویر کاور را همان‌طور که دوست داری می‌چینی.</p><small>کاور همان لحظه جلوی چشمت عوض می‌شود.</small></li>
+    <li style="--c:#7a4a9c"><h3>۵. کاور</h3><p>کاور یوتیوب، پادکست و استوری‌ها آماده‌اند. اگر خواستی چیزی را بکش و جابه‌جا کن.</p><small>کاور همان لحظه جلوی چشمت عوض می‌شود.</small></li>
     <li style="--c:#8a6200"><h3>۶. تحویل</h3><p>«عالیه، تمومه» را می‌زنی و می‌روی.</p><small>ویدیو، کلیپ‌ها، کاور و متن یوتیوب در یک پوشه آماده می‌شود.</small></li>
   </ol>
 </div></section>
@@ -177,8 +194,8 @@ footer{background:var(--night);color:#d9defc;text-align:center;padding:34px 18px
 <section class="band land" style="--c:var(--tur)"><div class="in">
   <div class="pair flip">
     <div class="reels">
-      <video src="media/short-1.mp4" poster="img/short-1.jpg" controls playsinline preload="none" aria-label="کلیپ: فریدون توی ستاره‌ها چی دید؟"></video>
-      <video src="media/short-2.mp4" poster="img/short-2.jpg" controls playsinline preload="none" aria-label="کلیپ: جهان بین سه برادر تقسیم شد"></video>
+      <div class="play"><div class="screen"><video src="media/short-1.mp4?v=2" poster="img/short-1.jpg" controls playsinline preload="metadata" aria-label="کلیپ: فریدون توی ستاره‌ها چی دید؟"></video></div></div>
+      <div class="play"><div class="screen"><video src="media/short-2.mp4?v=2" poster="img/short-2.jpg" controls playsinline preload="metadata" aria-label="کلیپ: جهان بین سه برادر تقسیم شد"></video></div></div>
     </div>
     <div>
       <h2>شورتس، بدون ادیت دوباره</h2>
@@ -195,15 +212,16 @@ footer{background:var(--night);color:#d9defc;text-align:center;padding:34px 18px
 <section class="band land" style="--c:var(--salm)"><div class="in">
   <div class="pair">
     <div>
-      <h2>کاور با متن دلخواه</h2>
+      <h2>کاور یوتیوب، پادکست و استوری</h2>
       <ul class="ticks">
-        <li>متن را بنویس؛ اندازه‌اش خودکار جا می‌شود.</li>
-        <li>بزرگی، جای متن و شمارهٔ قسمت را تغییر بده.</li>
-        <li>تصویر را از بین تصویرهای همان قسمت انتخاب کن.</li>
+        <li>هر قسمت هفت کاور دارد: یوتیوب، مربع پادکست، استوری خبر و چهار استوری با جای لینک برای یوتیوب، اسپاتیفای، کست‌باکس و اپل پادکست.</li>
+        <li>روی هر چیزی بزن و با موس بکش: نوشته، لوگو، قاب یا خود تصویر. اندازه‌اش را هم با یک نوار عوض کن.</li>
+        <li>تصویر، پس‌زمینه و متن را عوض کن. اسم و شمارهٔ قسمت خودش نوشته می‌شود.</li>
       </ul>
     </div>
-    <a class="shot" href="img/ui-cover.webp"><img loading="lazy" src="img/ui-cover.webp" alt="صفحهٔ کاور استودیو"></a>
+    <a class="shot" href="img/ui-cover.webp?v=2"><img loading="lazy" src="img/ui-cover.webp?v=2" alt="صفحهٔ کاور استودیو"></a>
   </div>
+  <div class="covers"><img class="w" loading="lazy" src="img/c-cover.webp" alt="کاور یوتیوب قسمت تقسیم جهان" width="1000" height="563"><img loading="lazy" src="img/c-cover-podcast.webp" alt="کاور مربع پادکست" width="640" height="640"><img loading="lazy" src="img/c-story-news.webp" alt="استوری «منتشر شد»" width="460" height="818"><img loading="lazy" src="img/c-story-youtube.webp" alt="استوری با جای لینک یوتیوب" width="460" height="818"></div>
 </div></section>
 
 <section class="band"><div class="in">
@@ -266,7 +284,7 @@ footer{background:var(--night);color:#d9defc;text-align:center;padding:34px 18px
     <li><h3>اولین قسمت را بساز</h3><p>مک را به برق بزن و درش را باز بگذار. فایل صدا را در کادر «قسمت جدید» رها کن و برو.</p></li>
   </ol>
   <div class="know"><h3>قبل از اولین قسمت بدان</h3>
-    <p>این استودیو تازه است. این‌ها هنوز امتحان نشده‌اند: نصب روی مکی که هیچ‌چیز رویش نیست، ساختن یک قسمت کاملاً تازه از صفر با ChatGPT، یک قسمت ۳۵ دقیقه‌ای و رسیدن پیام به آیفون واقعی. بهتر است بار اول با یک صدای ۳ تا ۵ دقیقه‌ای شروع کنی.</p></div>
+    <p>این استودیو تازه است. این‌ها هنوز امتحان نشده‌اند: نصب روی مکی که هیچ‌چیز رویش نیست، ساختن یک قسمت کاملاً تازه از صفر با ChatGPT (با نقاشی‌های تمام‌صفحهٔ تازه)، یک قسمت ۳۵ دقیقه‌ای و رسیدن پیام به آیفون واقعی. بهتر است بار اول با یک صدای ۳ تا ۵ دقیقه‌ای شروع کنی.</p></div>
 </div></section>
 </main>
 
@@ -274,9 +292,30 @@ footer{background:var(--night);color:#d9defc;text-align:center;padding:34px 18px
 
 <script>
 {
-  const v = document.getElementById("main"), s = document.getElementById("sound");
+  const ICON = { play: "M7 4v16l13-8z", pause: "M6 4h4.5v16H6zM13.500 4H18v16h-4.500z", on: "M3 9v6h4l5 5V4L7 9zM15 8.200v7.600a4.200 4.200 0 0 0 0-7.600zM15 3.300v2.200a7 7 0 0 1 0 13v2.200a9.200 9.200 0 0 0 0-17.400z", off: "M3 9v6h4l5 5V4L7 9zM21.500 9.900 20.100 8.500 18 10.600l-2.100-2.100-1.400 1.400 2.100 2.100-2.100 2.100 1.400 1.400 2.100-2.100 2.100 2.100 1.400-1.400-2.100-2.100z", full: "M4 4h7v2.500H6.500V11H4zM13 17.500h4.500V13H20v7h-7z" };
+  const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
+  const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  const player = (box) => {
+    const v = box.querySelector("video"), bar = document.createElement("div"); bar.className = "bar"; bar.dir = "ltr";
+    bar.innerHTML = `<button type="button"></button><time></time><input type="range" min="0" max="100" step="0.05" value="0" aria-label="جلو و عقب بردن ویدیو"><button type="button"></button><button type="button" aria-label="تمام‌صفحه">${svg("full")}</button>`; box.append(bar); v.controls = false;
+    const [go, snd, full] = bar.querySelectorAll("button"), time = bar.querySelector("time"), r = bar.querySelector("input"); let drag = false, want = null, blob = null;
+    const D = () => (isFinite(v.duration) && v.duration) || 0;
+    const draw = () => { const d = D(), t = want ?? v.currentTime; if (d) r.max = d; if (!drag) r.value = t; let b = 0; for (let i = 0; i < v.buffered.length; i++) if (v.buffered.start(i) <= t + 0.5) b = Math.max(b, v.buffered.end(i)); r.style.setProperty("--p", `${d ? (t / d) * 100 : 0}%`); r.style.setProperty("--b", `${d ? (Math.max(b, t) / d) * 100 : 0}%`); time.textContent = `${clock(t)} / ${clock(d)}`; r.setAttribute("aria-valuetext", time.textContent); go.innerHTML = svg(v.paused ? "play" : "pause"); go.setAttribute("aria-label", v.paused ? "پخش" : "مکث"); snd.innerHTML = svg(v.muted ? "off" : "on"); snd.setAttribute("aria-label", v.muted ? "صدا را روشن کن" : "صدا را ببند"); };
+    // اگر اینترنت یا سرور اجازهٔ پرش ندهد، ویدیو یک بار کامل گرفته می‌شود تا نوار باز هم کار کند
+    const can = (t) => { for (let i = 0; i < v.seekable.length; i++) if (t >= v.seekable.start(i) - 0.1 && t <= v.seekable.end(i) + 0.1) return true; return false; };
+    const whole = () => (blob ??= fetch(v.currentSrc || v.src).then((x) => x.blob()).then((b) => new Promise((ok) => { const was = !v.paused; v.addEventListener("loadedmetadata", () => ok(was), { once: true }); v.src = URL.createObjectURL(b); v.load(); })).then((was) => { const t = want ?? 0; v.currentTime = t; if (was) v.play().catch(() => {}); }).catch(() => { blob = null; want = null; }).finally(() => bar.classList.remove("wait")));
+    const seek = (t) => { want = t; if (!v.readyState) { v.addEventListener("loadedmetadata", () => seek(want ?? t), { once: true }); v.preload = "metadata"; v.load(); } else if (can(t)) { if (!v.seeking) v.currentTime = t; } else { bar.classList.add("wait"); whole(); } draw(); };
+    r.addEventListener("pointerdown", () => { drag = true; }); r.addEventListener("input", () => seek(D() ? +r.value : 0)); r.addEventListener("change", () => { drag = false; seek(+r.value); }); for (const e of ["pointerup", "pointercancel"]) r.addEventListener(e, () => { drag = false; });
+    r.addEventListener("keydown", (e) => { const k = { ArrowLeft: -5, ArrowRight: 5 }[e.key]; if (k) { e.preventDefault(); seek(Math.min(D(), Math.max(0, v.currentTime + k))); } });
+    v.addEventListener("seeked", () => { if (want !== null && Math.abs(v.currentTime - want) > 0.3 && can(want)) v.currentTime = want; else want = null; draw(); });
+    const flip = () => (v.paused ? v.play().catch(() => {}) : v.pause()); go.onclick = flip; v.onclick = flip; snd.onclick = () => { v.muted = !v.muted; };
+    full.onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else if (box.requestFullscreen) box.requestFullscreen(); else v.webkitEnterFullscreen?.(); };
+    for (const e of ["timeupdate", "play", "pause", "volumechange", "progress", "loadedmetadata", "ended"]) v.addEventListener(e, draw); draw(); return { v, seek };
+  };
+  const [first] = [...document.querySelectorAll(".play")].map(player);
+  const v = first.v, s = document.getElementById("sound");
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) v.play().catch(() => {});
-  s.onclick = () => { v.currentTime = 0; v.muted = false; v.play(); s.remove(); };
+  s.onclick = () => { first.seek(0); v.muted = false; v.play(); s.remove(); };
   v.addEventListener("volumechange", () => { if (!v.muted) s.remove(); });
   const all = [...document.querySelectorAll("video")];
   for (const x of all) x.addEventListener("play", () => { for (const y of all) if (y !== x) y.pause(); });
