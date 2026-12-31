@@ -74,10 +74,13 @@ a{color:inherit;text-underline-offset:5px}
 .wall img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px}
 figcaption{margin-top:8px;font-size:16px;line-height:1.7}
 
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:34px}.two figure{margin:0}.two img{width:100%;height:auto;border-radius:16px}@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+#update{background:#fdf3dc}#update .cmd code{white-space:pre-wrap;overflow-wrap:anywhere}#update .soft code{background:#1426190f;border-radius:8px;padding:2px 8px;overflow-wrap:anywhere}
+
 /* سرزمین‌ها */
 .land{color:#fff;background:var(--c)}
 .shot{border-radius:16px;overflow:hidden;box-shadow:0 18px 44px #0005;background:#f6eedb}
-.shot img{width:100%}
+.shot img{width:100%;height:auto}
 .pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,60px);align-items:center}
 .pair.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .covers{display:flex;gap:clamp(12px,1.8vw,24px);margin-top:44px}.covers img{height:auto;min-width:0;border-radius:14px;box-shadow:0 14px 34px #0005;align-self:flex-start;flex:1 1 0}.covers img.w{flex-grow:3.16}.covers img:nth-child(2){flex-grow:1.78}
@@ -145,7 +148,7 @@ footer{background:var(--night);color:#d9defc;text-align:center;padding:34px 18px
 </header>
 <div class="under">
   <p>«تقسیم جهان»، ۳ دقیقه و ۲۵ ثانیه، ۳۲ نما و ۱۳ نقاشی. همهٔ این ویدیو را همین استودیو ساخته و نقاشی‌هایش را از صفر کشیده است. فقط صدا و لوگو از پادکست آوندک است.</p>
-  <div class="go"><a class="btn" href="#steps">چطور کار می‌کند؟</a><a class="btn ghost" href="#install">راهنمای نصب</a></div>
+  <div class="go"><a class="btn" href="#steps">چطور کار می‌کند؟</a><a class="btn ghost" href="#install">راهنمای نصب</a><a class="btn ghost" href="#update">به‌روزرسانی</a></div>
 </div>
 
 <main>
@@ -153,7 +156,7 @@ footer{background:var(--night);color:#d9defc;text-align:center;padding:34px 18px
   <h2>شش قدم، از صدا تا یوتیوب</h2>
   <p class="lead">در هر قدم فقط نگاه می‌کنی و تأیید می‌کنی. کار سنگین با خود استودیوست و هر وقت خواستی می‌توانی به قدم‌های قبل برگردی.</p>
   <ol class="steps">
-    <li style="--c:#b3541e"><h3>۱. صدا</h3><p>فایل صدا را روی صفحه رها می‌کنی و انتخاب می‌کنی چند نقاشی داشته باشد.</p><small>کنار هر انتخاب نوشته چقدر طول می‌کشد. بعد استودیو حرف‌ها را به متن تبدیل می‌کند و قصه را نما به نما می‌چیند.</small></li>
+    <li style="--c:#b3541e"><h3>۱. صدا</h3><p>فایل صدا را روی صفحه رها می‌کنی، اگر نکته‌ای هست می‌نویسی و انتخاب می‌کنی چند نقاشی داشته باشد.</p><small>مثلاً: «زال در سه سن دیده می‌شود، هر سه را بساز». کنار هر انتخاب نوشته چقدر طول می‌کشد. بعد استودیو حرف‌ها را به متن تبدیل می‌کند و قصه را نما به نما می‌چیند.</small></li>
     <li style="--c:#17553a"><h3>۲. شخصیت‌ها</h3><p>شخصیت‌های تازه را می‌بینی و تأیید می‌کنی.</p><small>اگر خوب نبود، می‌گویی مشکلش چیست، یا تصویری را که خودت ساخته‌ای می‌گذاری.</small></li>
     <li style="--c:#1d2f7d"><h3>۳. بازبینی و اصلاح</h3><p>ویدیو را تماشا می‌کنی و هر نما را که خواستی عوض می‌کنی.</p><small>قبل از تو، ChatGPT همهٔ نماها را نگاه می‌کند، ایرادهای روشن را درست می‌کند و اگر چیزی ماند، روی همان نما علامت می‌زند.</small></li>
     <li style="--c:#8f1f22"><h3>۴. شورتس</h3><p>کلیپ‌های پیشنهادی را قبول می‌کنی یا زمانش را خودت می‌دهی.</p><small>همه عمودی و آمادهٔ شورتس و ریلز.</small></li>
@@ -176,6 +179,20 @@ footer{background:var(--night);color:#d9defc;text-align:center;padding:34px 18px
   </div>
 </div></section>
 
+<section class="band"><div class="in">
+  <h2>اول قصه را می‌فهمد، بعد نقاشی می‌کشد</h2>
+  <p class="lead">استودیو یک دانشنامهٔ شاهنامه دارد: داستان‌ها به ترتیب کتاب، آدم‌ها با سن و ظاهرشان، جاها و وسیله‌ها. اگر چیزی با حرف راوی فرق داشت، حرف راوی درست است.</p>
+  <div class="two">
+    <figure><img loading="lazy" src="img/caravan.webp" alt="کاروان شترها کنار رود، با کوه‌های برفی و شهر در دوردست" width="1200" height="676"><figcaption>کاروان را آدم‌های معمولی می‌برند. شخصیت‌های قصه سیاهی‌لشکر نمی‌شوند.</figcaption></figure>
+    <figure><img loading="lazy" src="img/listeners.webp" alt="دختر و پسری با لباس امروزی در کتابخانه به پادکست گوش می‌دهند" width="1200" height="676"><figcaption>وقتی راوی از امروز حرف می‌زند، لباس و خانه هم امروزی است.</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div><h3>هیچ نقاشی دوباره برنمی‌گردد</h3><p>هر جمله تصویر خودش را دارد. گفت‌وگوها هم هر بار جور دیگری دیده می‌شوند: چهرهٔ شنونده، از پشت شانه، از دور.</p></div>
+    <div><h3>تصویر با قصه جور است</h3><p>سن، موی بلند یا سفید و زور هر کس درست دیده می‌شود و اتفاق واقعاً شدنی است. ChatGPT بعد از کشیدن این را می‌سنجد.</p></div>
+    <div><h3>از اصلاح‌هایت یاد می‌گیرد</h3><p>هر بار بگویی تصویری اشکال دارد، یادش می‌ماند. قانون‌هایی را که یاد گرفته می‌بینی و می‌توانی عوض کنی.</p></div>
+  </div>
+</div></section>
+
 <section class="band land" style="--c:var(--iraj)"><div class="in">
   <div class="pair">
     <div>
@@ -185,6 +202,8 @@ footer{background:var(--night);color:#d9defc;text-align:center;padding:34px 18px
         <li>اگر تصویری خوب نبود، دلیلش را انتخاب کن: چهره عوض شده، دست خراب است، سر بریده شده. استودیو دوباره می‌کشد.</li>
         <li>تصویر خودت را بگذار، یا به نسخهٔ قبلی برگرد.</li>
         <li>بگو دوربین کجا را نشان بدهد.</li>
+        <li>روی تصویر متن بنویس. برای شعر، خط نستعلیق هست که آرام‌آرام نوشته می‌شود.</li>
+        <li>نقاشی بچه‌ها را با قاب و اسمشان نشان بده.</li>
         <li>اشتباه کردی؟ «لغو آخرین تغییر».</li>
       </ul>
       <p class="big">فقط نماهای عوض‌شده دوباره ساخته می‌شوند. بقیهٔ ویدیو دست نمی‌خورد.</p>
@@ -200,11 +219,12 @@ footer{background:var(--night);color:#d9defc;text-align:center;padding:34px 18px
       <div class="play"><div class="screen"><video src="media/short-2.mp4?v=3" poster="img/short-2.jpg?v=3" controls playsinline preload="metadata" aria-label="کلیپ: مهم‌ترین سرزمین فریدون به کوچک‌ترین پسرش رسید"></video></div></div>
     </div>
     <div>
-      <h2>شورتس، بدون ادیت دوباره</h2>
+      <h2>شورتس و ریل، بدون ادیت دوباره</h2>
       <ul class="ticks">
         <li>استودیو پیشنهاد می‌دهد هر کلیپ از کجا تا کجا باشد.</li>
         <li>می‌توانی زمان را خودت بنویسی، دو سرش را بکشی یا از روی جمله‌ها انتخاب کنی.</li>
         <li>هر نما برای قاب ۹:۱۶ از نو چیده می‌شود تا سر و تاج کسی بریده نشود.</li>
+        <li>برای ریل اینستاگرام صدای جدا داری؟ همان را بده. ویدیوی عمودی با نقاشی‌های عمودی و زیرنویس دقیق می‌سازد. زیرنویس را می‌توانی خاموش کنی.</li>
       </ul>
     </div>
   </div>
@@ -228,7 +248,7 @@ footer{background:var(--night);color:#d9defc;text-align:center;padding:34px 18px
 
 <section class="band"><div class="in">
   <h2>یک سریال، نه چند ویدیوی جدا</h2>
-  <p class="lead">فریدون در قسمت پنجم همان فریدون قسمت پنجاهم است. این شش نفر و نمونهٔ «تقسیم جهان» همراه استودیو نصب می‌شوند.</p>
+  <p class="lead">فریدون در قسمت پنجم همان فریدون قسمت پنجاهم است. این هفت نفر و نمونهٔ «تقسیم جهان» همراه استودیو نصب می‌شوند.</p>
   <div class="cast">
     <figure style="--b:#cfe0d3"><img loading="lazy" src="img/fereydun-face.webp?v=3" alt=""><figcaption>فریدون</figcaption></figure>
     <figure style="--b:#d9e6d4"><img loading="lazy" src="img/young-face.webp?v=3" alt=""><figcaption>فریدون جوان</figcaption></figure>
@@ -236,12 +256,14 @@ footer{background:var(--night);color:#d9defc;text-align:center;padding:34px 18px
     <figure style="--b:#eecbc6"><img loading="lazy" src="img/tur-face.webp?v=3" alt=""><figcaption>تور</figcaption></figure>
     <figure style="--b:#d3e4cb"><img loading="lazy" src="img/iraj-face.webp?v=3" alt=""><figcaption>ایرج</figcaption></figure>
     <figure style="--b:#e8dccb"><img loading="lazy" src="img/narrator-face.webp?v=3" alt=""><figcaption>راوی</figcaption></figure>
+    <figure style="--b:#e8dccb"><img loading="lazy" src="img/ferdowsi-face.webp" alt=""><figcaption>فردوسی</figcaption></figure>
   </div>
   <div class="cols">
-    <div><h3>شخصیت‌ها می‌مانند</h3><p>چهره، لباس و رنگ هر کس ذخیره می‌شود. فقط آدم‌های تازه کشیده می‌شوند.</p></div>
-    <div><h3>شروع و پایان ثابت</h3><p>تیتراژ، یادآوری قسمت قبل و پایان، در همهٔ قسمت‌ها یک شکل است.</p></div>
+    <div><h3>شخصیت‌ها می‌مانند</h3><p>چهره، لباس و رنگ هر کس ذخیره می‌شود. فقط آدم‌های تازه کشیده می‌شوند. خودت هم می‌توانی کسی را اضافه کنی.</p></div>
+    <div><h3>شروع و پایان ثابت</h3><p>تیتراژ، یادآوری قسمت قبل و پایان، در همهٔ قسمت‌ها یک شکل است. بخش‌های همیشگی مثل «نگهبان فرهنگ» هم هر بار با همان تصویرها می‌آیند.</p></div>
     <div><h3>هر چند قسمت که بشود</h3><p>قسمت‌های تمام‌شده به بایگانی می‌روند و با اسم یا شماره پیدا می‌شوند. صفحهٔ اول شلوغ نمی‌شود.</p></div>
   </div>
+  <a class="shot wide" style="display:block" href="img/ui-series.webp"><img loading="lazy" src="img/ui-series.webp" alt="صفحهٔ سریال با شخصیت‌ها، مکان‌ها، بخش‌های ثابت و یادگرفته‌ها" width="1700" height="943"></a>
 </div></section>
 
 <section class="band phone"><div class="in pair">
@@ -278,7 +300,7 @@ footer{background:var(--night);color:#d9defc;text-align:center;padding:34px 18px
 
 <section class="band"><div class="in">
   <h2>برای یک قسمت ۳۵ دقیقه‌ای</h2>
-  <p class="lead">قبل از شروع خودت انتخاب می‌کنی. در هر سه، نماها به یک سرعت عوض می‌شوند؛ فقط نقاشی کمتر یعنی تکرار بیشتر.</p>
+  <p class="lead">قبل از شروع خودت انتخاب می‌کنی. در هر سه، نماها به یک سرعت عوض می‌شوند. نقاشی کمتر یعنی صحنهٔ متحرک، نقشه و آسمان بیشتر.</p>
   <div class="nums">
     <div><h3>پرنقاشی، مثل نمونه</h3><b>۱۵ تا ۲۰ ساعت</b><p>حدود ۱۳۰ نقاشی و حدود دوسوم سهمیهٔ هفتگی.</p></div>
     <div><h3>متوسط</h3><b>۶ تا ۱۰ ساعت</b><p>حدود ۶۰ نقاشی و حدود یک‌سوم سهمیهٔ هفتگی.</p></div>
@@ -292,10 +314,10 @@ footer{background:var(--night);color:#d9defc;text-align:center;padding:34px 18px
   <ul class="need"><li>مک با تراشهٔ M1 یا تازه‌تر</li><li>macOS 14 یا تازه‌تر، ترجیحاً آخرین نسخه</li><li>۱۵ گیگابایت جای خالی</li><li>اشتراک ChatGPT Plus</li><li>اینترنت، حدود ۳ گیگابایت دانلود</li></ul>
   <ol class="do">
     <li><h3>برنامهٔ ChatGPT را نصب کن</h3><p>از <a href="https://chatgpt.com/download/">chatgpt.com/download</a> نسخهٔ مک را بگیر، بازش کن و وارد حسابت شو. اسم برنامه باید «ChatGPT» باشد. نسخهٔ قدیمی «ChatGPT Classic» کار نمی‌کند.</p></li>
-    <li><h3>استودیو را دانلود کن و سر جایش بگذار</h3><p><a class="btn" id="download" href="https://github.com/mersen-sys/avandak/releases/latest/download/avandak-studio.zip">دانلود استودیو، ۲۸۱ مگابایت</a></p>
+    <li><h3>استودیو را دانلود کن و سر جایش بگذار</h3><p><a class="btn" id="download" href="https://github.com/mersen-sys/avandak/releases/latest/download/avandak-studio.zip">دانلود استودیو، ۲۹۳ مگابایت</a></p>
       <ul class="sub"><li>در پوشهٔ Downloads روی <b dir="ltr">avandak-studio.zip</b> دو بار کلیک کن. اگر Safari خودش بازش کرده، لازم نیست.</li><li>پوشهٔ <b dir="ltr">avandak-studio</b> را داخل پوشهٔ Movies (فیلم‌ها) بینداز. اسمش را عوض نکن.</li></ul></li>
     <li><h3>یک خط را در Terminal بزن</h3><p>کلیدهای ⌘ و Space را با هم بزن، بنویس Terminal و Enter را بزن. این خط را کپی کن، آنجا بچسبان و Enter بزن:</p>
-      <div class="cmd"><code id="cmd">bash ~/Movies/avandak-studio/setup.sh</code><button class="btn" id="copy" type="button">کپی</button></div>
+      <div class="cmd"><code>bash ~/Movies/avandak-studio/setup.sh</code><button class="btn copy" type="button">کپی</button></div>
       <ul class="sub"><li>اگر رمز خواست، رمز ورود خود مک است. موقع نوشتن چیزی دیده نمی‌شود؛ بنویس و Enter بزن.</li><li>اگر نوشت <span dir="ltr">Press RETURN</span>، کلید Enter را بزن.</li><li>اگر مک پرسید Terminal به پوشهٔ Desktop دسترسی داشته باشد، قبول کن. آیکون استودیو آنجا ساخته می‌شود.</li><li>اگر اینترنت قطع شد، همین خط را دوباره بزن. دانلود از همان‌جا ادامه پیدا می‌کند.</li></ul></li>
     <li><h3>استودیو را باز کن</h3><p>وقتی نوشت «تمام شد»، روی دسکتاپ آیکون «استودیوی آوندک» را باز کن. یک پنجرهٔ نوشته باز می‌شود و بعد صفحهٔ استودیو می‌آید. آن پنجره را نبند، فقط کوچکش کن؛ اگر بسته شد، همین آیکون را دوباره باز کن و کار از همان‌جا ادامه پیدا می‌کند. از این به بعد همیشه همین یک آیکون کافی است.</p></li>
     <li><h3>خبرها را به آیفون وصل کن</h3>
@@ -303,7 +325,20 @@ footer{background:var(--night);color:#d9defc;text-align:center;padding:34px 18px
     <li><h3>اولین قسمت را بساز</h3><p>مک را به برق بزن و درش را باز بگذار. فایل صدا را هر جای صفحهٔ اول رها کن، تعداد نقاشی را انتخاب کن، «شروع کن» را بزن و برو.</p></li>
   </ol>
   <div class="know"><h3>قبل از اولین قسمت بدان</h3>
-    <p>نمونهٔ بالای صفحه با یک ChatGPT Plus واقعی ساخته شده است. این‌ها هنوز امتحان نشده‌اند: نصب روی مکی که هیچ‌چیز رویش نیست و یک قسمت کامل ۳۵ دقیقه‌ای. پیام‌ها به آیفون واقعی رسیده‌اند، ولی یک بار پیام فقط داخل ntfy آمد و اعلانش نیامد. بهتر است بار اول با یک صدای ۲ تا ۵ دقیقه‌ای شروع کنی.</p></div>
+    <p>نسخهٔ قبلی روی یک مک دیگر هم نصب شده و یک قسمت ۳۵ دقیقه‌ای با ۱۳۸ نقاشی را تا آخر ساخته است. نسخهٔ تازه با صداهای کوتاه امتحان شده، ولی هنوز یک قسمت کامل ۳۵ دقیقه‌ای با آن ساخته نشده است. اگر خبرهای گوشی فقط داخل ntfy آمد و اعلانش نیامد، راهنمایش در استودیو زیر رمز هست.</p></div>
+</div></section>
+
+<section class="band" id="update"><div class="in">
+  <h2>استودیو را داری؟ به‌روزش کن</h2>
+  <p class="lead">فقط خود برنامه عوض می‌شود. قسمت‌ها، ویدیوها، شخصیت‌ها و تنظیم‌هایت سر جایشان می‌مانند.</p>
+  <ol class="do">
+    <li><h3>اگر کاری در جریان است، نگهش دار</h3><p>«توقف موقت» را بزن و صبر کن تا بایستد. اگر کاری در جریان نیست، از این قدم رد شو.</p></li>
+    <li><h3>این خط را در Terminal بزن</h3><p>کلیدهای ⌘ و Space را با هم بزن، بنویس Terminal و Enter را بزن. این خط را کپی کن، آنجا بچسبان و Enter بزن:</p>
+      <div class="cmd"><code>curl -fsSL https://github.com/mersen-sys/avandak/releases/latest/download/update.sh | bash</code><button class="btn copy" type="button">کپی</button></div>
+      <ul class="sub"><li>خودش استودیو را پیدا می‌کند و اگر باز باشد می‌بندد. لازم نیست چیزی را پاک یا جابه‌جا کنی.</li><li>اگر مک اجازهٔ دسترسی به پوشه‌ای خواست، قبول کن.</li><li>اگر وسط کار مشکلی پیش بیاید، نسخهٔ قبلی را برمی‌گرداند.</li></ul></li>
+    <li><h3>استودیو خودش باز می‌شود</h3><p>کنار قسمت‌هایی که با نسخهٔ قبلی ساخته‌ای یک بار می‌پرسد: «یک کپیِ اصلاح‌شده بسازم؟». اگر بخواهی، ایرادها روی کپی درست می‌شود و قسمت اصلی همان‌طور می‌ماند.</p></li>
+  </ol>
+  <p class="soft">فایل به‌روزرسانی را جدا گرفته‌ای؟ در پوشهٔ Downloads بازش کن و به‌جای خط بالا این را بزن: <code dir="ltr">bash ~/Downloads/avandak-update/update.sh</code></p>
 </div></section>
 </main>
 
@@ -338,8 +373,7 @@ footer{background:var(--night);color:#d9defc;text-align:center;padding:34px 18px
   v.addEventListener("volumechange", () => { if (!v.muted) s.remove(); });
   const all = [...document.querySelectorAll("video")];
   for (const x of all) x.addEventListener("play", () => { for (const y of all) if (y !== x) y.pause(); });
-  const c = document.getElementById("copy");
-  c.onclick = () => navigator.clipboard.writeText(document.getElementById("cmd").textContent).then(() => { c.textContent = "کپی شد"; setTimeout(() => (c.textContent = "کپی"), 1800); });
+  for (const c of document.querySelectorAll(".copy")) c.onclick = () => navigator.clipboard.writeText(c.previousElementSibling.textContent).then(() => { c.textContent = "کپی شد"; setTimeout(() => (c.textContent = "کپی"), 1800); });
 }
 </script>
 </body>
